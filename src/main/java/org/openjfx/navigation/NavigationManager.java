@@ -3,6 +3,7 @@ package org.openjfx.navigation;
 import java.io.IOException;
 import java.net.URL;
 
+import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.layout.BorderPane;
@@ -10,6 +11,8 @@ import javafx.scene.layout.BorderPane;
 public class NavigationManager {
 
     private BorderPane rootLayout;
+
+    private ReadOnlyObjectWrapper<ViewType> viewType = new ReadOnlyObjectWrapper<>();
 
     public NavigationManager(BorderPane rootLayout) {
         this.rootLayout = rootLayout;
@@ -32,7 +35,15 @@ public class NavigationManager {
 
             rootLayout.setCenter(view);
         } catch (IOException e) {
-            // TODO: Excepción
+            e.printStackTrace();
         }
+    }
+
+    public ReadOnlyObjectWrapper<ViewType> getViewProperty() {
+        return viewType;
+    }
+
+    public ViewType getViewType() {
+        return viewType.get();
     }
 }

@@ -26,7 +26,9 @@ public class LoginViewController implements NavigationAware {
 
     @FXML
     private void login() {
-        navigationManager.navigateTo(ViewType.BIENVENIDA);
+        if (username.getText().equals("alumno") && password.getText().equals("javafx")) {
+            navigationManager.navigateTo(ViewType.BIENVENIDA);
+        }
     }
 
     @Override

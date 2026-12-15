@@ -6,10 +6,7 @@ import org.openjfx.navigation.NavigationManager;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
-public class BienvenidaViewContoller implements NavigationAware {
-
-    @FXML
-    private Label mensajeBienvenida;
+public class BienvenidaViewController implements NavigationAware {
 
     private NavigationManager navigationManager;
 
