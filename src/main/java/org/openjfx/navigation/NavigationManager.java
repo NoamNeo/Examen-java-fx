@@ -24,6 +24,7 @@ public class NavigationManager {
 
     public void navigateTo(ViewType viewType) {
         this.viewType.set(viewType);
+        System.out.println(usuario == null);
         URL location = getClass().getResource(viewType.getFxmlPath());
         if (location == null) {
             throw new IllegalArgumentException("No se pudo encontrar el recurso: " + viewType.getFxmlPath());
@@ -36,6 +37,8 @@ public class NavigationManager {
             Object viewController = loader.getController();
             if (viewController instanceof NavigationAware navegable) {
                 navegable.setNavigationManager(this);
+            } else if (viewController instanceof UsuarioAware usuario) {
+                usuario.setUsuario(this.usuario);
             }
 
             rootLayout.setCenter(view);
