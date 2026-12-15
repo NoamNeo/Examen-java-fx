@@ -10,6 +10,10 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.net.URL;
 
+import org.openjfx.controllers.MainLayoutController;
+import org.openjfx.navigation.NavigationManager;
+import org.openjfx.navigation.ViewType;
+
 /**
  * JavaFX App
  */
@@ -19,7 +23,6 @@ public class App extends Application {
     private static final String MAIN_LAYOUT_FILE = VIEWS_DIR + "main-layout.fxml";
 
     private static Scene scene;
-    private static BorderPane layout;
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -29,7 +32,13 @@ public class App extends Application {
         }
 
         FXMLLoader loader = new FXMLLoader(location);
-        layout = loader.load();
+        BorderPane layout = loader.load();
+        MainLayoutController mainLayoutController = loader.getController();
+        NavigationManager navigationManager = new NavigationManager(layout);
+
+        mainLayoutController.setNavigationManager(navigationManager);
+
+        navigationManager.navigateTo(ViewType.LOGIN);
         scene = new Scene(layout, 640, 480);
         stage.setScene(scene);
         stage.show();
