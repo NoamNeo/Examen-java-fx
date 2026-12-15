@@ -10,7 +10,7 @@
    <children>
       <TextField fx:id="username"/>
       <PasswordField fx:id="password"/>
-      <Button mnemonicParsing="false" onAction="#login" text="Entrar" />
+      <Button fx:id="entrar" mnemonicParsing="false" onAction="#login" text="Entrar" />
    </children>
    <padding>
       <Insets left="25.0" right="25.0" />
