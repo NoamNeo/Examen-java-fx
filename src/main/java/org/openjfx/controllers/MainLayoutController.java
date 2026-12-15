@@ -27,4 +27,9 @@ public class MainLayoutController {
                         () -> navigationManager.getViewType().equals(ViewType.LOGIN),
                         navigationManager.getViewProperty()));
     }
+
+    @FXML
+    private void cerrarSesion() {
+        navigationManager.navigateTo(ViewType.LOGIN);
+    }
 }

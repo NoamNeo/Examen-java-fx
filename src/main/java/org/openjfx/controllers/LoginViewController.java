@@ -8,6 +8,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 
 public class LoginViewController implements NavigationAware {
     @FXML
@@ -16,18 +17,26 @@ public class LoginViewController implements NavigationAware {
     private PasswordField password;
     @FXML
     private Button entrar;
+    @FXML
+    private Label mensajeError;
 
     private NavigationManager navigationManager;
 
     @FXML
     private void initialize() {
-        entrar.disableProperty().bind(username.textProperty().isEmpty().and(password.textProperty().isEmpty()));
+        entrar.disableProperty()
+                .bind(username.textProperty().isNotEmpty().and(password.textProperty().isNotEmpty()).not());
+        mensajeError.setText("");
     }
 
     @FXML
     private void login() {
         if (username.getText().equals("alumno") && password.getText().equals("javafx")) {
             navigationManager.navigateTo(ViewType.BIENVENIDA);
+        } else {
+            mensajeError.setText("Contraseña o usuario incorrecto, prueba de nuevo");
+            username.setText("");
+            password.setText("");
         }
     }
 
