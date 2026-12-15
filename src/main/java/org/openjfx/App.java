@@ -15,17 +15,21 @@ import java.net.URL;
  */
 public class App extends Application {
 
-    private static final String VIEWS_DIR = "/org/openjfx/views/";
+    public static final String VIEWS_DIR = "/org/openjfx/views/";
     private static final String MAIN_LAYOUT_FILE = VIEWS_DIR + "main-layout.fxml";
 
     private static Scene scene;
+    private static BorderPane layout;
 
     @Override
     public void start(Stage stage) throws IOException {
         URL location = getClass().getResource(MAIN_LAYOUT_FILE);
+        if (location == null) {
+            throw new IllegalArgumentException("Recurso no econtrado: " + MAIN_LAYOUT_FILE);
+        }
 
         FXMLLoader loader = new FXMLLoader(location);
-        BorderPane layout = loader.load();
+        layout = loader.load();
         scene = new Scene(layout, 640, 480);
         stage.setScene(scene);
         stage.show();
