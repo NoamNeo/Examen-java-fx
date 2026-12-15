@@ -19,6 +19,7 @@ public class NavigationManager {
     }
 
     public void navigateTo(ViewType viewType) {
+        this.viewType.set(viewType);
         URL location = getClass().getResource(viewType.getFxmlPath());
         if (location == null) {
             throw new IllegalArgumentException("No se pudo encontrar el recurso: " + viewType.getFxmlPath());
