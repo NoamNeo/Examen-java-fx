@@ -37,7 +37,8 @@ public class NavigationManager {
             Object viewController = loader.getController();
             if (viewController instanceof NavigationAware navegable) {
                 navegable.setNavigationManager(this);
-            } else if (viewController instanceof UsuarioAware usuario) {
+            }
+            if (viewController instanceof UsuarioAware usuario) {
                 usuario.setUsuario(this.usuario);
             }
 

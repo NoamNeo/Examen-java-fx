@@ -40,6 +40,7 @@ public class App extends Application {
 
         navigationManager.navigateTo(ViewType.LOGIN);
         scene = new Scene(layout, 640, 480);
+        stage.setTitle("Examen javafx");
         stage.setScene(scene);
         stage.show();
     }
